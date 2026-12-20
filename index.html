@@ -342,6 +342,79 @@
       border-color: rgba(255, 255, 255, 0.22);
     }
 
+    .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .cta-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    dialog.demo-modal {
+      margin: auto;
+      padding: 0;
+      width: min(92vw, 860px);
+      background: #0b0b0e;
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog.demo-modal::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    dialog.demo-modal video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
     .muted-note {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -506,22 +579,17 @@
               <a class="cta" href="https://github.com/Eudes-app/Eudes" target="_blank" rel="noopener noreferrer" data-i18n="viewCode">
                 Voir sur GitHub →
               </a>
+              <button class="cta-ghost" id="openEudesDemo" type="button" data-i18n="watchDemo">
+                ▶ Voir la démo (20 s)
+              </button>
             </div>
           </div>
-          <div class="video-wrap">
-            <video
-              controls
-              muted
-              playsinline
-              preload="metadata"
-              poster="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
+          <div class="preview-frame">
+            <img
+              src="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
+              alt="Aperçu de l'application iOS Eudes en thème sombre"
+              loading="lazy"
             >
-              <source src="assets/eudes-demo.mp4" type="video/mp4">
-            </video>
-            <div class="video-caption">
-              <span data-i18n="eudesVideoCaption">Présentation d'Eudes</span>
-              <span>20 s</span>
-            </div>
           </div>
         </article>
 
@@ -606,6 +674,16 @@
     </div>
   </footer>
 
+  <dialog class="demo-modal" id="eudesModal" aria-label="Présentation d'Eudes">
+    <div class="modal-bar">
+      <span data-i18n="eudesVideoCaption">Présentation d'Eudes · 20 s</span>
+      <button class="modal-close" id="closeEudesDemo" type="button">✕</button>
+    </div>
+    <video id="eudesVideo" controls muted playsinline preload="none">
+      <source src="assets/eudes-demo.mp4" type="video/mp4">
+    </video>
+  </dialog>
+
   <script>
     const translations = {
       fr: {
@@ -614,7 +692,8 @@
         projectsTitle: "Projets sélectionnés",
         eudesBadge: "Open Source · GPL v3",
         eudesDesc: "Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.",
-        eudesVideoCaption: "Présentation d'Eudes",
+        eudesVideoCaption: "Présentation d'Eudes · 20 s",
+        watchDemo: "▶ Voir la démo (20 s)",
         viewCode: "Voir sur GitHub →",
         tacetBadge: "Bientôt Open Source",
         tacetDesc: "Harness d'agents autonomes écrit en Rust, pensé pour être économe en tokens et à contexte silencieux : la collecte de contexte et l'exécution tournent en code natif, les appels LLM sont réservés au raisonnement.",
@@ -631,7 +710,8 @@
         projectsTitle: "Selected Projects",
         eudesBadge: "Open Source · GPL v3",
         eudesDesc: "Minimalist native iOS client to chat with your own local LLMs: local server (vLLM, Ollama, LM Studio, llama.cpp), on-device Apple model, or GGUF with Metal. Custom personas, 100% local voice assistant, no account, no telemetry.",
-        eudesVideoCaption: "Eudes overview",
+        eudesVideoCaption: "Eudes overview · 20 s",
+        watchDemo: "▶ Watch demo (20 s)",
         viewCode: "View on GitHub →",
         tacetBadge: "Soon Open Source",
         tacetDesc: "Silent-context, token-frugal autonomous agent harness written in Rust: context gathering and execution run in native code, reserving LLM calls for reasoning steps.",
@@ -657,6 +737,23 @@
           el.textContent = translations[currentLang][key];
         }
       });
+    });
+
+    const eudesModal = document.getElementById("eudesModal");
+    const eudesVideo = document.getElementById("eudesVideo");
+    document.getElementById("openEudesDemo").addEventListener("click", () => {
+      eudesModal.showModal();
+      eudesVideo.currentTime = 0;
+      eudesVideo.play().catch(() => {});
+    });
+    document.getElementById("closeEudesDemo").addEventListener("click", () => {
+      eudesModal.close();
+    });
+    eudesModal.addEventListener("click", (e) => {
+      if (e.target === eudesModal) eudesModal.close();
+    });
+    eudesModal.addEventListener("close", () => {
+      eudesVideo.pause();
     });
   </script>
 </body>
