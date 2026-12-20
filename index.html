@@ -11,17 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050507;
-      --surface: rgba(255, 255, 255, 0.025);
-      --surface-hover: rgba(255, 255, 255, 0.045);
+      --bg: #08090a;
+      --surface: #0f1012;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --text: #f5f5f7;
-      --text-muted: #9b9ba4;
-      --text-subtle: #63636e;
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f7f8f8;
+      --text-muted: #8a8f98;
+      --text-subtle: #555961;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 18px;
     }
 
     *, *::before, *::after {
@@ -31,354 +29,271 @@
     }
 
     html {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
     }
 
     body {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(255, 255, 255, 0.07), transparent 70%),
-        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
-    /* Navigation */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(5, 5, 7, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      height: 60px;
+      height: 64px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.02em;
     }
 
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-    }
-
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 24px;
     }
 
     .nav-link {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: color 0.2s, background 0.2s;
+      transition: color 0.15s;
     }
 
     .nav-link:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
     }
 
     .lang-toggle {
-      background: var(--surface);
+      background: none;
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 5px 11px;
-      border-radius: 999px;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      transition: color 0.15s, border-color 0.15s;
     }
 
     .lang-toggle:hover {
-      border-color: var(--border-hover);
       color: var(--text);
-      background: var(--surface-hover);
-    }
-
-    /* Main */
-    main {
-      flex: 1;
-      padding: 72px 0 96px;
+      border-color: var(--border-strong);
     }
 
     /* Hero */
-    .hero {
-      max-width: 660px;
-      margin-bottom: 64px;
+    main {
+      flex: 1;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-meta {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: 22px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      max-width: 760px;
+      margin-bottom: 24px;
     }
 
     .hero p {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       color: var(--text-muted);
+      max-width: 560px;
       line-height: 1.65;
     }
 
-    /* Bento Grid */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 20px;
+    /* Project Rows */
+    .project-row {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 72px 1fr 1fr;
+      gap: 40px;
+      align-items: start;
     }
 
-    .section-label {
+    .project-row.no-media {
+      grid-template-columns: 72px 1fr;
+    }
+
+    .project-index {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+      font-size: 0.8rem;
       color: var(--text-subtle);
+      padding-top: 6px;
     }
 
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+    .project-body {
+      max-width: 520px;
     }
 
-    .card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-featured {
-      grid-column: span 12;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+    .project-status {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .card-half {
-      grid-column: span 6;
-    }
-
-    .card-full {
-      grid-column: span 12;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-      border: 1px solid transparent;
-    }
-
-    .badge-open {
-      background: rgba(74, 222, 128, 0.08);
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.2);
-    }
-
-    .badge-soon {
-      background: rgba(250, 204, 21, 0.08);
-      color: #facc15;
-      border-color: rgba(250, 204, 21, 0.2);
-    }
-
-    .badge-hack {
-      background: rgba(192, 132, 252, 0.1);
-      color: #d8b4fe;
-      border-color: rgba(192, 132, 252, 0.22);
-    }
-
-    .badge-live {
-      background: rgba(56, 189, 248, 0.08);
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.2);
-    }
-
-    .card-title {
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 22px;
-    }
-
-    .tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 3px 9px;
-      border-radius: 6px;
+      margin-bottom: 12px;
     }
 
-    .card-footer {
-      margin-top: auto;
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-green { background: #4ade80; }
+    .dot-amber { background: #facc15; }
+    .dot-purple { background: #c084fc; }
+    .dot-blue { background: #38bdf8; }
+
+    .project-title {
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .project-stack {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-bottom: 24px;
+    }
+
+    .project-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .action-link {
       font-size: 0.88rem;
       font-weight: 500;
       color: var(--text);
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .cta:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .cta-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 500;
+      gap: 5px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--border-strong);
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .action-link:hover {
+      border-bottom-color: var(--text);
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      padding: 0 0 2px 0;
       font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--text-muted);
-      background: transparent;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
     }
 
-    .cta-ghost:hover {
+    .action-btn:hover {
       color: var(--text);
-      border-color: var(--border-hover);
-      background: rgba(255, 255, 255, 0.04);
+      border-bottom-color: var(--border-strong);
     }
 
+    .muted-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    /* Media */
+    .media-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .media-frame img,
+    .media-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .media-caption {
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Modal */
     dialog.demo-modal {
       margin: auto;
       padding: 0;
-      width: min(92vw, 860px);
-      background: #0b0b0e;
+      width: min(92vw, 880px);
+      background: #0b0c0e;
       color: var(--text);
-      border: 1px solid var(--border-hover);
-      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
     }
 
     dialog.demo-modal::backdrop {
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
     }
 
     .modal-bar {
@@ -388,24 +303,22 @@
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
     .modal-close {
-      background: transparent;
-      border: 1px solid var(--border);
+      background: none;
+      border: none;
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 8px;
+      font-size: 0.85rem;
       cursor: pointer;
+      padding: 2px 6px;
     }
 
     .modal-close:hover {
       color: var(--text);
-      border-color: var(--border-hover);
     }
 
     dialog.demo-modal video {
@@ -415,81 +328,9 @@
       background: #000;
     }
 
-    .muted-note {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-subtle);
-    }
-
-    /* Eudes visual preview */
-    .preview-frame {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: #0b0b0e;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .preview-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* Tacet terminal accent */
-    .terminal-box {
-      margin-top: auto;
-      margin-bottom: 18px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .terminal-box .prompt {
-      color: #4ade80;
-    }
-
-    .terminal-box .dim {
-      color: var(--text-subtle);
-    }
-
-    /* Pulse video */
-    .video-wrap {
-      margin-top: 8px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: #000;
-    }
-
-    .video-wrap video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-
-    .video-caption {
-      padding: 9px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: var(--text-subtle);
-      background: rgba(255, 255, 255, 0.02);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
     /* Footer */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 28px 0;
+      padding: 36px 0;
       color: var(--text-subtle);
       font-size: 0.82rem;
     }
@@ -506,25 +347,28 @@
       color: var(--text-muted);
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     footer a:hover {
       color: var(--text);
     }
 
-    @media (max-width: 780px) {
-      .card-featured {
+    @media (max-width: 820px) {
+      .container {
+        padding: 0 20px;
+      }
+      .hero {
+        padding: 64px 0 56px;
+      }
+      .project-row,
+      .project-row.no-media {
         grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 44px 0;
       }
-      .card-half {
-        grid-column: span 12;
-      }
-      main {
-        padding: 48px 0 72px;
-      }
-      .card {
-        padding: 22px;
+      .project-index {
+        padding-top: 0;
       }
     }
   </style>
@@ -532,11 +376,8 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <a class="brand" href="https://github.com/Adrienncl" target="_blank" rel="noopener noreferrer">
-        <span class="brand-dot" aria-hidden="true"></span>
-        Adrienncl
-      </a>
-      <div class="nav-actions">
+      <a class="brand" href="https://github.com/Adrienncl" target="_blank" rel="noopener noreferrer">Adrien</a>
+      <div class="nav-right">
         <a class="nav-link" href="https://github.com/Adrienncl" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button class="lang-toggle" id="langBtn" type="button" aria-label="Changer de langue">EN</button>
       </div>
@@ -545,125 +386,109 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow" data-i18n="eyebrow">Autodidacte · IA locale &amp; agents</div>
-      <h1>Adrien</h1>
+      <div class="hero-meta" data-i18n="eyebrow">Autodidacte — IA locale, agents &amp; outils natifs</div>
+      <h1 data-i18n="headline">Construire des outils locaux, rapides et utiles.</h1>
       <p data-i18n="bio">
-        J'apprends par la pratique en construisant des projets concrets autour de l'IA locale, des agents autonomes et des outils natifs.
+        J'apprends par la pratique en développant des projets concrets, d'une app iOS native pour LLM locaux jusqu'à des moteurs d'agents autonomes en Rust.
       </p>
     </section>
 
-    <section aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 class="section-label" id="projects-heading" data-i18n="projectsTitle">Projets sélectionnés</h2>
-      </div>
+    <section aria-label="Projets">
+      <!-- 01 Eudes -->
+      <article class="project-row">
+        <div class="project-index">01</div>
+        <div class="project-body">
+          <div class="project-status">
+            <span class="dot dot-green" aria-hidden="true"></span>
+            <span data-i18n="eudesBadge">Open Source · GPL v3</span>
+          </div>
+          <h2 class="project-title">Eudes</h2>
+          <p class="project-desc" data-i18n="eudesDesc">
+            Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.
+          </p>
+          <div class="project-stack">Swift · iOS · Metal · Core ML · llama.cpp</div>
+          <div class="project-actions">
+            <a class="action-link" href="https://github.com/Eudes-app/Eudes" target="_blank" rel="noopener noreferrer" data-i18n="viewCode">
+              Voir sur GitHub ↗
+            </a>
+            <button class="action-btn" id="openEudesDemo" type="button" data-i18n="watchDemo">
+              Voir la démo (20 s)
+            </button>
+          </div>
+        </div>
+        <div class="media-frame">
+          <img
+            src="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
+            alt="Aperçu de l'application iOS Eudes en thème sombre"
+            loading="lazy"
+          >
+        </div>
+      </article>
 
-      <div class="bento">
-        <!-- Eudes (Featured) -->
-        <article class="card card-featured">
-          <div>
-            <div class="card-meta">
-              <span class="badge badge-open" data-i18n="eudesBadge">Open Source · GPL v3</span>
-            </div>
-            <h3 class="card-title">Eudes</h3>
-            <p class="card-desc" data-i18n="eudesDesc">
-              Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.
-            </p>
-            <div class="tags">
-              <span class="tag">Swift</span>
-              <span class="tag">iOS</span>
-              <span class="tag">Metal</span>
-              <span class="tag">Core ML</span>
-              <span class="tag">llama.cpp</span>
-            </div>
-            <div class="card-footer">
-              <a class="cta" href="https://github.com/Eudes-app/Eudes" target="_blank" rel="noopener noreferrer" data-i18n="viewCode">
-                Voir sur GitHub →
-              </a>
-              <button class="cta-ghost" id="openEudesDemo" type="button" data-i18n="watchDemo">
-                ▶ Voir la démo (20 s)
-              </button>
-            </div>
+      <!-- 02 Tacet -->
+      <article class="project-row no-media">
+        <div class="project-index">02</div>
+        <div class="project-body">
+          <div class="project-status">
+            <span class="dot dot-amber" aria-hidden="true"></span>
+            <span data-i18n="tacetBadge">Bientôt Open Source</span>
           </div>
-          <div class="preview-frame">
-            <img
-              src="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
-              alt="Aperçu de l'application iOS Eudes en thème sombre"
-              loading="lazy"
-            >
-          </div>
-        </article>
-
-        <!-- Tacet -->
-        <article class="card card-half">
-          <div class="card-meta">
-            <span class="badge badge-soon" data-i18n="tacetBadge">Bientôt Open Source</span>
-          </div>
-          <h3 class="card-title">Tacet</h3>
-          <p class="card-desc" data-i18n="tacetDesc">
+          <h2 class="project-title">Tacet</h2>
+          <p class="project-desc" data-i18n="tacetDesc">
             Harness d'agents autonomes écrit en Rust, pensé pour être économe en tokens et à contexte silencieux : la collecte de contexte et l'exécution tournent en code natif, les appels LLM sont réservés au raisonnement.
           </p>
-          <div class="terminal-box" aria-hidden="true">
-            <div><span class="prompt">$</span> tacet run --silent</div>
-            <div class="dim">→ native context &amp; exec</div>
-            <div class="dim">→ llm reserved for reasoning</div>
-          </div>
-          <div class="tags">
-            <span class="tag">Rust</span>
-            <span class="tag">Autonomous Agents</span>
-            <span class="tag">Token-Frugal</span>
-          </div>
-          <div class="card-footer">
+          <div class="project-stack">Rust · Autonomous Agents · Token-Frugal</div>
+          <div class="project-actions">
             <span class="muted-note" data-i18n="tacetNote">Publication open source prochaine</span>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Pulse -->
-        <article class="card card-half">
-          <div class="card-meta">
-            <span class="badge badge-hack">Hackathon Hermes × NVIDIA × Stripe</span>
+      <!-- 03 Pulse -->
+      <article class="project-row">
+        <div class="project-index">03</div>
+        <div class="project-body">
+          <div class="project-status">
+            <span class="dot dot-purple" aria-hidden="true"></span>
+            <span>Hackathon Hermes × NVIDIA × Stripe</span>
           </div>
-          <h3 class="card-title">Pulse</h3>
-          <p class="card-desc" data-i18n="pulseDesc">
+          <h2 class="project-title">Pulse</h2>
+          <p class="project-desc" data-i18n="pulseDesc">
             7 agents Hermes autonomes propulsés par NVIDIA Nemotron 3 Ultra : 5 scannent un site (visibilité, confiance, performance, conversion, classement) et 2 gèrent l'infrastructure et les campagnes publicitaires.
           </p>
-          <div class="tags">
-            <span class="tag">Hermes Agent</span>
-            <span class="tag">NVIDIA Nemotron 3 Ultra</span>
-            <span class="tag">Stripe</span>
+          <div class="project-stack">Hermes Agent · NVIDIA Nemotron 3 Ultra · Stripe</div>
+        </div>
+        <div class="media-frame">
+          <video controls muted playsinline preload="metadata">
+            <source src="assets/pulse-demo.mp4" type="video/mp4">
+          </video>
+          <div class="media-caption">
+            <span data-i18n="pulseVideoCaption">Démo du hackathon</span>
+            <span>×3 · 43 s</span>
           </div>
-          <div class="video-wrap">
-            <video controls muted playsinline preload="metadata">
-              <source src="assets/pulse-demo.mp4" type="video/mp4">
-            </video>
-            <div class="video-caption">
-              <span data-i18n="pulseVideoCaption">Démo du hackathon</span>
-              <span>×3 · 43 s</span>
-            </div>
-          </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- J.C Flam's -->
-        <article class="card card-full">
-          <div class="card-meta">
-            <span class="badge badge-live" data-i18n="jcBadge">Site vitrine · En ligne</span>
+      <!-- 04 J.C Flam's -->
+      <article class="project-row no-media">
+        <div class="project-index">04</div>
+        <div class="project-body">
+          <div class="project-status">
+            <span class="dot dot-blue" aria-hidden="true"></span>
+            <span data-i18n="jcBadge">Site vitrine · En ligne</span>
           </div>
-          <h3 class="card-title">J.C Flam's</h3>
-          <p class="card-desc" data-i18n="jcDesc">
+          <h2 class="project-title">J.C Flam's</h2>
+          <p class="project-desc" data-i18n="jcDesc">
             Site vitrine conçu pour un stand de tartes flambées artisanales au feu de bois : présentation du menu, planning des tournées, prestations événementielles et prise de contact.
           </p>
-          <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Responsive</span>
-          </div>
-          <div class="card-footer">
-            <a class="cta" href="https://jcflams.fr/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite">
-              Visiter jcflams.fr →
+          <div class="project-stack">HTML · CSS · JavaScript · Responsive</div>
+          <div class="project-actions">
+            <a class="action-link" href="https://jcflams.fr/" target="_blank" rel="noopener noreferrer" data-i18n="visitSite">
+              Visiter jcflams.fr ↗
             </a>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -687,14 +512,14 @@
   <script>
     const translations = {
       fr: {
-        eyebrow: "Autodidacte · IA locale & agents",
-        bio: "J'apprends par la pratique en construisant des projets concrets autour de l'IA locale, des agents autonomes et des outils natifs.",
-        projectsTitle: "Projets sélectionnés",
+        eyebrow: "Autodidacte — IA locale, agents & outils natifs",
+        headline: "Construire des outils locaux, rapides et utiles.",
+        bio: "J'apprends par la pratique en développant des projets concrets, d'une app iOS native pour LLM locaux jusqu'à des moteurs d'agents autonomes en Rust.",
         eudesBadge: "Open Source · GPL v3",
         eudesDesc: "Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.",
+        viewCode: "Voir sur GitHub ↗",
+        watchDemo: "Voir la démo (20 s)",
         eudesVideoCaption: "Présentation d'Eudes · 20 s",
-        watchDemo: "▶ Voir la démo (20 s)",
-        viewCode: "Voir sur GitHub →",
         tacetBadge: "Bientôt Open Source",
         tacetDesc: "Harness d'agents autonomes écrit en Rust, pensé pour être économe en tokens et à contexte silencieux : la collecte de contexte et l'exécution tournent en code natif, les appels LLM sont réservés au raisonnement.",
         tacetNote: "Publication open source prochaine",
@@ -702,17 +527,17 @@
         pulseVideoCaption: "Démo du hackathon",
         jcBadge: "Site vitrine · En ligne",
         jcDesc: "Site vitrine conçu pour un stand de tartes flambées artisanales au feu de bois : présentation du menu, planning des tournées, prestations événementielles et prise de contact.",
-        visitSite: "Visiter jcflams.fr →"
+        visitSite: "Visiter jcflams.fr ↗"
       },
       en: {
-        eyebrow: "Self-taught · Local AI & Agents",
-        bio: "I learn by building practical projects around local AI, autonomous agents, and native tools.",
-        projectsTitle: "Selected Projects",
+        eyebrow: "Self-taught — Local AI, agents & native tools",
+        headline: "Building local, fast, and useful tools.",
+        bio: "I learn by building practical projects, from a native iOS client for local LLMs to token-frugal autonomous agent harnesses in Rust.",
         eudesBadge: "Open Source · GPL v3",
         eudesDesc: "Minimalist native iOS client to chat with your own local LLMs: local server (vLLM, Ollama, LM Studio, llama.cpp), on-device Apple model, or GGUF with Metal. Custom personas, 100% local voice assistant, no account, no telemetry.",
+        viewCode: "View on GitHub ↗",
+        watchDemo: "Watch demo (20 s)",
         eudesVideoCaption: "Eudes overview · 20 s",
-        watchDemo: "▶ Watch demo (20 s)",
-        viewCode: "View on GitHub →",
         tacetBadge: "Soon Open Source",
         tacetDesc: "Silent-context, token-frugal autonomous agent harness written in Rust: context gathering and execution run in native code, reserving LLM calls for reasoning steps.",
         tacetNote: "Open source release coming soon",
@@ -720,7 +545,7 @@
         pulseVideoCaption: "Hackathon demo",
         jcBadge: "Website · Live",
         jcDesc: "Website built for an artisanal wood-fired tarte flambée food stand: menu showcase, weekly schedule, private events, and contact.",
-        visitSite: "Visit jcflams.fr →"
+        visitSite: "Visit jcflams.fr ↗"
       }
     };
 
