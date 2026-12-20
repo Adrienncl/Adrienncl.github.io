@@ -493,7 +493,7 @@
             </div>
             <h3 class="card-title">Eudes</h3>
             <p class="card-desc" data-i18n="eudesDesc">
-              Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF exécuté directement sur l'iPhone en Metal. Assistant vocal 100 % local, aucun compte, aucune télémétrie.
+              Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.
             </p>
             <div class="tags">
               <span class="tag">Swift</span>
@@ -508,12 +508,20 @@
               </a>
             </div>
           </div>
-          <div class="preview-frame">
-            <img
-              src="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
-              alt="Aperçu de l'application iOS Eudes en thème sombre"
-              loading="lazy"
+          <div class="video-wrap">
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              poster="https://raw.githubusercontent.com/Eudes-app/Eudes/main/docs/screenshots/conversation-sombre-107.png"
             >
+              <source src="assets/eudes-demo.mp4" type="video/mp4">
+            </video>
+            <div class="video-caption">
+              <span data-i18n="eudesVideoCaption">Présentation d'Eudes</span>
+              <span>20 s</span>
+            </div>
           </div>
         </article>
 
@@ -605,7 +613,8 @@
         bio: "J'apprends par la pratique en construisant des projets concrets autour de l'IA locale, des agents autonomes et des outils natifs.",
         projectsTitle: "Projets sélectionnés",
         eudesBadge: "Open Source · GPL v3",
-        eudesDesc: "Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF exécuté directement sur l'iPhone en Metal. Assistant vocal 100 % local, aucun compte, aucune télémétrie.",
+        eudesDesc: "Client iOS natif et minimaliste pour discuter avec ses propres LLM locaux : serveur local (vLLM, Ollama, LM Studio, llama.cpp), modèle Apple embarqué ou GGUF en Metal. Personas sur mesure, assistant vocal 100 % local, aucun compte, aucune télémétrie.",
+        eudesVideoCaption: "Présentation d'Eudes",
         viewCode: "Voir sur GitHub →",
         tacetBadge: "Bientôt Open Source",
         tacetDesc: "Harness d'agents autonomes écrit en Rust, pensé pour être économe en tokens et à contexte silencieux : la collecte de contexte et l'exécution tournent en code natif, les appels LLM sont réservés au raisonnement.",
@@ -621,7 +630,8 @@
         bio: "I learn by building practical projects around local AI, autonomous agents, and native tools.",
         projectsTitle: "Selected Projects",
         eudesBadge: "Open Source · GPL v3",
-        eudesDesc: "Minimalist native iOS client to chat with your own local LLMs: local server (vLLM, Ollama, LM Studio, llama.cpp), on-device Apple model, or GGUF running directly on iPhone with Metal. 100% local voice assistant, no account, no telemetry.",
+        eudesDesc: "Minimalist native iOS client to chat with your own local LLMs: local server (vLLM, Ollama, LM Studio, llama.cpp), on-device Apple model, or GGUF with Metal. Custom personas, 100% local voice assistant, no account, no telemetry.",
+        eudesVideoCaption: "Eudes overview",
         viewCode: "View on GitHub →",
         tacetBadge: "Soon Open Source",
         tacetDesc: "Silent-context, token-frugal autonomous agent harness written in Rust: context gathering and execution run in native code, reserving LLM calls for reasoning steps.",
